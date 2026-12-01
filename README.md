@@ -16,7 +16,7 @@ Windows de Brigitech (Tarjetas, Chapitas, Semitonos, Ruleta) cuando no estamos e
    - Escribe el nombre del cliente.
    - Escribe el **código de equipo** que el cliente ve en la ventana de licencia
      (`XXXX-XXXX-XXXX-XXXX`). Se marca "✓ válido" cuando está bien escrito.
-   - Elige **Pagada** o **Prueba** y la vigencia (atajos de 2 semanas, 1 mes o 3 meses,
+   - Elige **Pagada** o **Prueba** y la vigencia (atajos de 1 semana, 1 mes o 3 meses,
      o fechas libres).
    - Toca **Generar clave**.
 3. **Compartir mensaje** abre el menú de Android para mandarlo por WhatsApp o correo.
@@ -81,7 +81,7 @@ npm run android:apk
 - Pasa el APK al celular (cable, Drive o WhatsApp **solo dentro del equipo**) y ábrelo.
   Android pedirá permitir "instalar apps desconocidas" para esa app.
 - O con cable USB y depuración activada:
-  `& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r dist-apk\Licencias-Brigitech-1.0.0.apk`
+  `& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r dist-apk\Licencias-Brigitech-1.0.1.apk`
 - El APK se firma con la llave de depuración del PC que lo compila. Para actualizar sin
   desinstalar, compila siempre desde el mismo PC; si cambia el PC, desinstala la versión
   anterior primero.

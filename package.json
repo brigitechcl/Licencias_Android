@@ -1,6 +1,6 @@
 {
   "name": "licencias-brigitech-android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Generador de licencias de las apps de Brigitech para Android (uso interno, no se publica)",
