@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1218">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Brigitech Licencias</title>
+  <link rel="icon" href="/brigitech-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <!-- Bloqueo: se pide la contraseña del timbre -->
+  <main id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <img class="lock-logo" src="/brigitech-logo.svg" alt="">
+      <div class="lock-brand">BRIGITECH</div>
+      <h1>Licencias</h1>
+      <p class="muted">Escribe la contraseña del timbre para generar claves.</p>
+      <form id="unlockForm" class="stack" autocomplete="off">
+        <div class="password-field">
+          <input id="password" type="password" placeholder="Contraseña del timbre" aria-label="Contraseña del timbre" autocomplete="current-password" enterkeyhint="go">
+        </div>
+        <button id="unlockButton" class="button primary big" type="submit">Desbloquear</button>
+        <p id="unlockStatus" class="status-text" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- App: se ve solo con el timbre desbloqueado -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <img class="topbar-logo" src="/brigitech-logo.svg" alt="">
+      <div class="topbar-title">
+        <h1>Licencias</h1>
+        <p id="lockInfo">Timbre desbloqueado</p>
+      </div>
+      <button id="lockButton" class="icon-button" type="button" aria-label="Bloquear timbre" title="Bloquear timbre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+    </header>
+
+    <!-- Generar -->
+    <section id="view-generar" class="view">
+      <form id="generateForm" class="stack" autocomplete="off" novalidate>
+        <fieldset class="field">
+          <legend>Aplicación</legend>
+          <div id="products" class="chips"></div>
+        </fieldset>
+
+        <label class="field">
+          <span>Cliente</span>
+          <input id="client" type="text" placeholder="Nombre del cliente" autocapitalize="words" enterkeyhint="next">
+        </label>
+
+        <label class="field">
+          <span>Código de equipo <em id="machineCheck" class="check"></em></span>
+          <input id="machine" class="mono machine" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="done">
+          <small class="hint">Lo ve el cliente en la ventana de licencia de la app.</small>
+        </label>
+
+        <fieldset class="field">
+          <legend>Tipo</legend>
+          <div class="segmented">
+            <label><input type="radio" name="type" value="pagada" checked><span>Pagada</span></label>
+            <label><input type="radio" name="type" value="prueba"><span>Prueba</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Vigencia</legend>
+          <div class="chips shortcuts">
+            <button class="chip" type="button" data-days="14">2 semanas</button>
+            <button class="chip" type="button" data-months="1">1 mes</button>
+            <button class="chip" type="button" data-months="3">3 meses</button>
+          </div>
+          <div class="dates">
+            <label><span>Inicio</span><input id="start" type="date"></label>
+            <label><span>Término</span><input id="end" type="date"></label>
+          </div>
+          <p id="duration" class="hint"></p>
+        </fieldset>
+
+        <p id="generateStatus" class="status-text" role="status"></p>
+        <button id="generateButton" class="button primary big" type="submit">Generar clave</button>
+      </form>
+    </section>
+
+    <!-- Resultado de generar -->
+    <section id="view-resultado" class="view" hidden>
+      <div class="result-head">
+        <div class="result-icon" aria-hidden="true">✓</div>
+        <div>
+          <h2>Clave generada</h2>
+          <p class="muted">Envíasela al cliente por WhatsApp o correo.</p>
+        </div>
+      </div>
+      <dl id="resultSummary" class="summary"></dl>
+      <div class="key-box">
+        <span>Clave</span>
+        <p id="keyOutput" class="mono key"></p>
+      </div>
+      <div class="stack">
+        <button id="shareButton" class="button primary big" type="button">Compartir mensaje</button>
+        <div class="row">
+          <button id="copyMessageButton" class="button" type="button">Copiar mensaje</button>
+          <button id="copyKeyButton" class="button" type="button">Copiar clave</button>
+        </div>
+        <button id="newButton" class="button ghost" type="button">Generar otra clave</button>
+      </div>
+    </section>
+
+    <!-- Leer clave -->
+    <section id="view-leer" class="view" hidden>
+      <div class="stack">
+        <label class="field">
+          <span>Clave o mensaje con la clave</span>
+          <textarea id="readInput" class="mono" rows="5" placeholder="Pega aquí la clave BRG1-…" spellcheck="false"></textarea>
+        </label>
+        <div class="row">
+          <button id="pasteButton" class="button" type="button">Pegar</button>
+          <button id="clearButton" class="button ghost" type="button">Borrar</button>
+        </div>
+        <div id="readBody" hidden>
+          <div id="readVerdict" class="verdict"></div>
+          <dl id="readSummary" class="summary"></dl>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Secciones">
+      <button class="tab active" type="button" data-view="generar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M18 5l2 2"/></svg>
+        Generar
+      </button>
+      <button class="tab" type="button" data-view="leer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        Leer clave
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

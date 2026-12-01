@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+
+# El timbre (clave privada, cifrada) nunca va en el repositorio: solo dentro del APK.
+# scripts/copiar-timbre.mjs lo copia a public/ al compilar.
+*.brigitech-clave
+*.brigitech-clave.tmp
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+android/app/src/main/assets/public/
+*.jks
+*.keystore
+*.apk
+*.hprof
+dist-apk/
